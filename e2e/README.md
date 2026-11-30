@@ -92,3 +92,18 @@ mémoire : relancer le faux backend pour recommencer).
 `FAUX_AGE=12` donne un compte de 12 ans sans accord parental : écran
 d'attente, puis page du parent (`/?accord=5f0c7c1e-8d1a-4d7e-9a57-3b2f4a6c9e10`),
 dont la confirmation débloque le compte (en mémoire elle aussi).
+
+Les données et les réponses vivent dans `faux-supabase-coeur.mjs`, sans
+serveur ; `fake-supabase.mjs` ne fait que les exposer en HTTP.
+
+## La version de démonstration
+
+`npm run build:demo` produit, dans `dist-demo/`, une application qui tourne
+seule dans le navigateur, sans aucun serveur : `src/demo/installation.js`
+intercepte chaque appel à Supabase et y répond avec ce même faux Supabase.
+Un bandeau « Démo · données fictives » le rappelle à l'écran. La version
+normale n'en contient rien : `vite.config.js` remplace ce module par un
+module vide hors du mode `demo`.
+
+Le fil attend cinq courtes vidéos dans `dist-demo/media/clip-0.mp4` à
+`clip-4.mp4` ; sans elles, les cartes montrent leur miniature sans lecture.

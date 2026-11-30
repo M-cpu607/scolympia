@@ -1,3 +1,6 @@
+// En premier : dans la version de démonstration, ce module remplace le
+// réseau avant que le client Supabase ne soit créé. Vide sinon.
+import 'yatsai-demo'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
